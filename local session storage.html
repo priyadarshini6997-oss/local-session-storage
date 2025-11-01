@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local storage and Session storage</title>
+</head>
+<body>
+    <h2>Local Storage and Session Storage</h2>
+
+    <input type="text" id="username" placeholder="Enter your name">
+    <br></br>
+
+    <button onclick="savetolocal()">Save to LocalStorage</button>
+    <button onclick="getfromlocal()">Get from LocalStorage</button>
+    <br></br>
+
+    <button onclick="savetosession()">Save to SessionStorage</button>
+    <button onclick="getfromsession()">Get from SessionStorage</button>
+    <br></br>
+
+    <p id="display"></p>
+
+    <script>
+        function savetolocal(){
+            const name = document.getElementById("username").value;
+            localStorage.setItem("username",name);
+            alert("Saved in the LocalStorage!");
+        }
+
+        function getfromlocal(){
+            const storedname = localStorage.getItem("username");
+            document.getElementById("display").innerText = 
+            storedname ? "LocalStorageName: " + storedname
+                         : "No name found in the Local Storage.";
+        }
+
+        function savetosession(){
+            const name = document.getElementById("username").value;
+            sessionStorage.setItem("username",name);
+            alert("Saved in the Session Storage");
+        }
+
+        function getfromsession(){
+            const storedname = sessionStorage.getItem("username");
+            document.getElementById("display").innerText =
+            storedname ? "SessionStorageName: " + storedname
+                       :  "No name found in the sessionStorage.";
+        }
+
+
+
+
+    </script>
+    
+
+
+
+    
+</body>
+</html>
